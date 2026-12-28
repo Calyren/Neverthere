@@ -4,7 +4,6 @@ import dev.calyren.elsewhere.Config;
 import net.mcreator.places.PlacesMod;
 import net.mcreator.places.item.GlitchedKeyItem;
 import net.mcreator.places.network.PlacesModVariables;
-import net.mcreator.places.procedures.ExitKeyUseProcedure;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerLevel;
@@ -28,7 +27,6 @@ public class GlitchedKeyItemMixin {
     public void elsewhere$tweaks(ItemStack itemstack, Level world, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir) {
         if (Config.KEY_TWEAKS.getAsBoolean()) {
             double x = entity.getX();
-            double y = entity.getY();
             double z = entity.getZ();
 
             if (entity != null) {
