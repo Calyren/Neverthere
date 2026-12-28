@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.calyren.elsewhere.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EndPortalBlockMixin",
+    "GlitchedKeyItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1 }
+}
