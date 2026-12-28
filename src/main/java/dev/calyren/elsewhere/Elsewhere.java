@@ -46,7 +46,7 @@ public class Elsewhere {
                 PackType.SERVER_DATA,
                 Component.literal("Elsewhere: No Backrooms Entrances"),
                 PackSource.BUILT_IN,
-                true,               // always enabled
-                Pack.Position.TOP); // overrides Places
+                true,
+                Pack.Position.TOP);
     }
 }
