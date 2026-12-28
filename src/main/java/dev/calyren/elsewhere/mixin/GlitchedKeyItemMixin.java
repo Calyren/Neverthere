@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -69,6 +70,11 @@ public class GlitchedKeyItemMixin {
                         _serverPlayer.connection.teleport(x, 400.0F, z, entity.getYRot(), entity.getXRot());
                     }
                 });
+            }
+
+            if (!world.isClientSide() && world.dimension() == Level.OVERWORLD
+                    && entity instanceof Player player) {
+                player.getCooldowns().addCooldown(itemstack.getItem(), 20 * 60 * 20);
             }
 
             cir.setReturnValue(itemstack);
